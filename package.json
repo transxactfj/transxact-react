@@ -1,5 +1,5 @@
 {
-    "name": "@transxact/react",
+    "name": "@transxactfiji/react",
     "version": "0.2.0",
     "description": "React hooks and components for Transxact hosted Checkout Sessions",
     "type": "module",

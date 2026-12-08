@@ -1,6 +1,6 @@
 "use client";
 
-import { useCheckoutReturn } from "@transxact/react";
+import { useCheckoutReturn } from "@transxactfiji/react";
 import Link from "next/link";
 
 export default function CheckoutReturnPage() {

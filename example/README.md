@@ -1,6 +1,6 @@
-# @transxact/react example
+# @transxactfiji/react example
 
-A small Next.js shop showing both legs of a payment with `@transxact/react`: a pay button (`CheckoutButton`) and a return page that confirms the result (`useCheckoutReturn`).
+A small Next.js shop showing both legs of a payment with `@transxactfiji/react`: a pay button (`CheckoutButton`) and a return page that confirms the result (`useCheckoutReturn`).
 
 | Path | What it is |
 | --- | --- |
@@ -25,4 +25,4 @@ Return links must be https and reachable by the Customer's browser, so set `PUBL
 
 `/fake-hosted` is a stand-in for the hosted page that links back to the return page with made-up session ids; it is only for poking at the page's states.
 
-The example installs the published `@transxact/react`. To try local changes, run `npm run build && npm pack` in the repo root and install the tarball here.
+The example installs the published `@transxactfiji/react`. To try local changes, run `npm run build && npm pack` in the repo root and install the tarball here.

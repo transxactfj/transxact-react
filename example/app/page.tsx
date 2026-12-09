@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckoutButton, TransxactProvider } from "@transxact/react";
+import { CheckoutButton, TransxactProvider } from "@transxactfiji/react";
 import { useState } from "react";
 
 export default function CartPage() {

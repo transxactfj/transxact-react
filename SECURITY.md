@@ -8,10 +8,10 @@ for this repository. Include the affected version, what you did, and what you sa
 
 ## Supported versions
 
-Only the latest published minor version of `@transxact/react` receives security fixes.
+Only the latest published minor version of `@transxactfiji/react` receives security fixes.
 
 ## Scope and design
 
-`@transxact/react` runs in the browser and never handles Transxact secret keys. Anything that needs a secret key
+`@transxactfiji/react` runs in the browser and never handles Transxact secret keys. Anything that needs a secret key
 (creating and retrieving Checkout Sessions) belongs on your Merchant backend, which the SDK calls through the URLs
 or functions you provide. See `docs/adr/0001-client-only-react-sdk.md`.

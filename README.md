@@ -1,8 +1,8 @@
-# @transxact/react
+# @transxactfiji/react
 
 React hooks and components for taking payments with [Transxact](https://transxact.io) hosted Checkout Sessions — M-PAiSA and MyCash, in FJD.
 
-`@transxact/react` is **client-only**. It never holds a Transxact key and never calls Transxact: every request goes to _your_ server (the **Merchant backend**), which uses [`@transxact/node`](https://www.npmjs.com/package/@transxact/node) and your secret key. The SDK covers the two browser legs of a payment:
+`@transxactfiji/react` is **client-only**. It never holds a Transxact key and never calls Transxact: every request goes to _your_ server (the **Merchant backend**), which uses [`@transxact/node`](https://www.npmjs.com/package/@transxact/node) and your secret key. The SDK covers the two browser legs of a payment:
 
 1. **Pay** — ask the Merchant backend to create a Checkout Session, then send the Customer to its hosted URL.
 2. **Return page** — when the Customer comes back, ask the Merchant backend what actually happened.
@@ -12,7 +12,7 @@ It never takes an amount. Prices are decided by the Merchant backend, where the 
 ## Install
 
 ```bash
-npm install @transxact/react
+npm install @transxactfiji/react
 ```
 
 Requires React 18 or later (React DOM). Works with Next.js (App Router and Pages), Vite, Remix and other React DOM setups; every export is marked `"use client"`.
@@ -22,7 +22,7 @@ Requires React 18 or later (React DOM). Works with Next.js (App Router and Pages
 ### 1. Pay button
 
 ```tsx
-import { CheckoutButton, TransxactProvider } from "@transxact/react";
+import { CheckoutButton, TransxactProvider } from "@transxactfiji/react";
 
 export function Cart({ orderId }: { orderId: string }) {
     return (
@@ -42,7 +42,7 @@ Clicking the button POSTs `{ orderId }` to `/api/checkout` with an `Idempotency-
 Transxact sends the Customer back to your `successUrl` or `cancelUrl` with `?session_id=cs_…` appended.
 
 ```tsx
-import { useCheckoutReturn } from "@transxact/react";
+import { useCheckoutReturn } from "@transxactfiji/react";
 
 export function CheckoutReturn() {
     const { state, session, error, refresh } = useCheckoutReturn({ retrieveSessionUrl: "/api/checkout" });
@@ -113,7 +113,7 @@ Forwarding the browser's `Idempotency-Key` means a retried request — say, afte
 When your Merchant backend needs a different request shape, auth, or a GraphQL/RPC client, pass functions. You control the whole request; the SDK still supplies the Idempotency-Key and abort signal, validates `hostedUrl`, and polls.
 
 ```tsx
-import { TransxactProvider } from "@transxact/react";
+import { TransxactProvider } from "@transxactfiji/react";
 
 export function Payments({ children }: { children: React.ReactNode }) {
     return (

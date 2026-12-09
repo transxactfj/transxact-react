@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>@transxact/react — Transxact for React</title>
+<title>@transxactfiji/react — Transxact for React</title>
 <meta name="description" content="React hooks and a pay button for taking M-PAiSA and MyCash payments with Transxact hosted Checkout Sessions. Client-only: no secret keys in the browser.">
 <meta name="theme-color" content="#0c0a09">
-<meta property="og:title" content="@transxact/react — Transxact for React">
+<meta property="og:title" content="@transxactfiji/react — Transxact for React">
 <meta property="og:description" content="React hooks and a pay button for Transxact hosted Checkout. M-PAiSA and MyCash, in FJD.">
 <meta property="og:image" content="assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -158,7 +158,7 @@ footer a:hover{color:var(--lime)}
       <li class="hide-sm"><a href="#quickstart">Quickstart</a></li>
       <li class="hide-sm"><a href="#rules">Safety rules</a></li>
       <li class="hide-sm"><a href="#api">API</a></li>
-      <li><a href="https://www.npmjs.com/package/@transxact/react">npm</a></li>
+      <li><a href="https://www.npmjs.com/package/@transxactfiji/react">npm</a></li>
       <li><a href="https://github.com/transxactfj/transxact-react">GitHub</a></li>
     </ul>
   </div>
@@ -175,7 +175,7 @@ footer a:hover{color:var(--lime)}
       <a class="btn ghost" href="https://github.com/transxactfj/transxact-react"><span>View on GitHub</span></a>
     </div>
     <div class="install">
-      <code id="install-cmd">npm install @transxact/react</code>
+      <code id="install-cmd">npm install @transxactfiji/react</code>
       <button class="copy" type="button" data-copy-from="install-cmd">Copy</button>
     </div>
   </div>
@@ -210,7 +210,7 @@ footer a:hover{color:var(--lime)}
     <div class="steps">
       <div class="step">
         <div><h3>1 · Configure</h3><p>Wrap your app once so the button and the Return page share the setup. Use URLs for a simple backend, or <a href="https://github.com/transxactfj/transxact-react#your-own-functions-instead-of-urls">your own functions</a> when it needs a different request shape.</p><p>The provider is optional: you can pass the same options to each hook or button instead.</p></div>
-<pre><code class="language-tsx">import { TransxactProvider } from "@transxact/react";
+<pre><code class="language-tsx">import { TransxactProvider } from "@transxactfiji/react";
 
 export function App({ children }: { children: React.ReactNode }) {
     return (
@@ -222,7 +222,7 @@ export function App({ children }: { children: React.ReactNode }) {
       </div>
       <div class="step">
         <div><h3>2 · Pay button</h3><p>Say <em>what</em> is bought. The amount is decided by your backend, where the Customer can’t edit it.</p><p>The button is <code>disabled</code> and <code>aria-busy</code> while it works, so repeat clicks are ignored.</p></div>
-<pre><code class="language-tsx">import { CheckoutButton } from "@transxact/react";
+<pre><code class="language-tsx">import { CheckoutButton } from "@transxactfiji/react";
 
 export function Cart({ orderId }: { orderId: string }) {
     return (
@@ -234,7 +234,7 @@ export function Cart({ orderId }: { orderId: string }) {
       </div>
       <div class="step">
         <div><h3>3 · Return page</h3><p>Polls your backend while the session is pending, then settles on succeeded, failed or cancelled.</p><p><code>state</code> is what the hook is doing; <code>session.status</code> is the payment.</p></div>
-<pre><code class="language-tsx">import { useCheckoutReturn } from "@transxact/react";
+<pre><code class="language-tsx">import { useCheckoutReturn } from "@transxactfiji/react";
 
 export function CheckoutReturn() {
     const { state, session, refresh } = useCheckoutReturn({ retrieveSessionUrl: "/api/checkout" });
@@ -304,7 +304,9 @@ export async function GET(request: Request) {
           <tr><td><code>createSession</code> / <code>createSessionUrl</code></td><td>Your function, or a URL, for creating a Checkout Session</td></tr>
           <tr><td><code>retrieveSession</code> / <code>retrieveSessionUrl</code></td><td>Your function, or a URL, for looking one up</td></tr>
           <tr><td><code>fetchInit</code></td><td>Extra options for the URL shorthands, e.g. credentials or a CSRF header</td></tr>
-          <tr><td><code>polling</code></td><td>Return page polling defaults: <code>intervalMs</code>, <code>maxIntervalMs</code>, <code>timeoutMs</code></td></tr>
+          <tr><td><code>polling</code></td><td>Return page polling defaults: <code>intervalMs</code>, <code>maxIntervalMs</code>, <code>timeoutMs</code>, <code>retries</code></td></tr>
+          <tr><td><code>requestTimeoutMs</code></td><td>How long a URL-shorthand request may take before it fails with <code>timeout</code> (default 30 s)</td></tr>
+          <tr><td><code>allowedHostedUrlHosts</code></td><td>Exact hostnames a <code>hostedUrl</code> may have; by default any https host is accepted</td></tr>
         </table>
       </div>
       <div class="card">
@@ -335,8 +337,9 @@ export async function GET(request: Request) {
         <table>
           <tr><th>code</th><th>When</th></tr>
           <tr><td><code>config_missing</code></td><td>Neither props nor provider say how to reach your backend</td></tr>
-          <tr><td><code>http_error</code></td><td>A URL shorthand got a non-2xx response; <code>error.status</code> and <code>error.body</code> are set</td></tr>
-          <tr><td><code>invalid_response</code></td><td>The response isn’t JSON, or has no valid <code>hostedUrl</code> or status</td></tr>
+          <tr><td><code>http_error</code></td><td>A URL shorthand got a non-2xx response; <code>error.status</code> and <code>error.body</code> are set, plus <code>error.apiCode</code> when the body is <code>{ error: { code } }</code></td></tr>
+          <tr><td><code>timeout</code></td><td>A URL-shorthand request got no answer within <code>requestTimeoutMs</code></td></tr>
+          <tr><td><code>invalid_response</code></td><td>The response isn’t JSON, or has no valid <code>hostedUrl</code> or status, or is a different Checkout Session than the one asked for</td></tr>
         </table>
       </div>
     </div>
@@ -355,7 +358,7 @@ export async function GET(request: Request) {
   -d '{"status":"succeeded","provider":"mpaisa"}'</code></pre>
     <div class="cta" style="margin-top:0">
       <a class="btn" href="https://github.com/transxactfj/transxact-react/tree/main/example"><span>Open the example</span></a>
-      <a class="btn" style="background:var(--stone-950);color:var(--lime)" href="https://www.npmjs.com/package/@transxact/react"><span>npm package</span></a>
+      <a class="btn" style="background:var(--stone-950);color:var(--lime)" href="https://www.npmjs.com/package/@transxactfiji/react"><span>npm package</span></a>
     </div>
   </div>
 </section>
@@ -369,11 +372,11 @@ export async function GET(request: Request) {
     <ul>
       <li><a href="https://transxact.io">transxact.io</a></li>
       <li><a href="https://github.com/transxactfj/transxact-react">GitHub</a></li>
-      <li><a href="https://www.npmjs.com/package/@transxact/react">npm</a></li>
+      <li><a href="https://www.npmjs.com/package/@transxactfiji/react">npm</a></li>
       <li><a href="https://github.com/transxactfj/transxact-react/blob/main/CHANGELOG.md">Changelog</a></li>
       <li><a href="https://github.com/transxactfj/transxact-react/blob/main/LICENSE">Apache-2.0</a></li>
     </ul>
-    <p class="legal">@transxact/react is client-only. It never calls Transxact directly; every request goes through your Merchant backend.</p>
+    <p class="legal">@transxactfiji/react is client-only. It never calls Transxact directly; every request goes through your Merchant backend.</p>
   </div>
 </footer>
 
